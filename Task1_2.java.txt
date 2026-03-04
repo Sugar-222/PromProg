@@ -1,0 +1,77 @@
+import java.util.Scanner;
+import java.util.ArrayList;
+
+public class Task1_2 {
+
+    public static void main(String[] args) {
+
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Введите количество чисел (n): ");
+        int n = scanner.nextInt();
+
+        if (n <= 0) {
+            System.out.println("Количество чисел должно быть положительным!");
+            scanner.close();
+            return;
+        }
+
+        int[] numbers = new int[n];
+
+        System.out.println("Введите " + n + " целых чисел:");
+        for (int i = 0; i < n; i++) {
+            System.out.print("Число " + (i + 1) + ": ");
+            numbers[i] = scanner.nextInt();
+        }
+
+        scanner.close();
+
+        System.out.println("\nВведенные числа:");
+        for (int num : numbers) {
+            System.out.print(num + " ");
+        }
+        System.out.println();
+
+        ArrayList<Integer> primes = new ArrayList<>();
+
+        for (int num : numbers) {
+            if (isPrime(num)) {
+                primes.add(num);
+            }
+        }
+
+        System.out.println("\nРЕЗУЛЬТАТ");
+        if (primes.isEmpty()) {
+            System.out.println("Простые числа не найдены.");
+        } else {
+            System.out.println("Найденные простые числа:");
+            for (int prime : primes) {
+                System.out.print(prime + " ");
+            }
+            System.out.println();
+            System.out.println("Всего найдено: " + primes.size() + " простых чисел");
+        }
+    }
+
+    public static boolean isPrime(int number) {
+        if (number <= 1) {
+            return false;
+        }
+
+        if (number == 2) {
+            return true;
+        }
+
+        if (number % 2 == 0) {
+            return false;
+        }
+
+        for (int i = 3; i <= Math.sqrt(number); i += 2) {
+            if (number % i == 0) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+}

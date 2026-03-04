@@ -1,0 +1,22 @@
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
+
+public class Task1_1 {
+
+    public static void main(String[] args) {
+
+        String developers = "Нестеров, Чекин";
+        System.out.println("Разработчики: " + developers);
+
+        String receiveDate = "11.02.2026 13:40";
+
+        LocalDateTime submitDate = LocalDateTime.now();
+
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy hh:mm");
+
+        System.out.println("Дата и время получения: " + receiveDate);
+        System.out.println("Дата и время сдачи: " + submitDate.format(formatter));
+
+    }
+}
